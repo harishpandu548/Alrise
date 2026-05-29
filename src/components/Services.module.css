@@ -1,0 +1,10 @@
+.intro {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.introText {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}

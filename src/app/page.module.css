@@ -1,0 +1,130 @@
+/* page.module.css */
+
+.main {
+  position: relative;
+  min-height: 100vh;
+  background-color: #050505;
+  color: var(--color-white);
+}
+
+.heroSection {
+  position: relative;
+  width: 100%;
+  scroll-snap-align: start;
+  height: 600vh; /* Match the content height */
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.scrollCueText {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+}
+
+.scrollCueLine {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+}
+
+/* Bottom Pill Navigation */
+.bottomPillWrap {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  /* Will be controlled via Framer Motion style prop */
+}
+
+.bottomPill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 100px;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.pillBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pillBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.dot {
+  height: 6px;
+  border-radius: 3px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.dot:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.dotActive {
+  background-color: var(--color-gold);
+  width: 32px;
+}
+
+.dotInactive {
+  width: 6px;
+}
+
+.serviceName {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0 8px;
+}
+
+@media (max-width: 640px) {
+  .serviceName {
+    display: none;
+  }
+}

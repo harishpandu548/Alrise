@@ -1,0 +1,294 @@
+/* HeroScrollytelling.module.css */
+
+.section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  scroll-snap-align: start;
+}
+
+.sliderContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: 500vw; /* 5 services * 100vw */
+  height: 100vh;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.textOverlay {
+  position: absolute;
+  top: 50%;
+  left: 130px; 
+  transform: translateY(-50%);
+  z-index: 10;
+  color: #fff;
+  pointer-events: none;
+  padding: 20px 32px 20px 0;
+  max-width: calc(100vw - 260px); 
+}
+
+@media (max-width: 900px) {
+  .textOverlay {
+    left: 40px;
+    right: 40px;
+    max-width: 100%;
+    padding: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .textOverlay {
+    left: 20px;
+    right: 20px;
+  }
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: var(--color-gold);
+  text-shadow:
+    0 0 40px rgba(200, 169, 110, 0.5),
+    0 4px 24px rgba(0, 0, 0, 0.9),
+    0 2px  8px rgba(0, 0, 0, 1);
+  line-height: 1.05;
+}
+
+.subheading {
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 1.1vw, 1.05rem);
+  letter-spacing: 0.06em;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.95),
+    0 1px  6px rgba(0, 0, 0, 1);
+  font-weight: 400;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .subheading {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* Full-screen canvas fills 100% of sticky */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  transition: opacity 0.8s ease;
+}
+
+/* Cinematic vignette — strong bottom-left darkness ensures text is always readable */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to top,   rgba(0,0,0,0.85) 0%,   rgba(0,0,0,0.3)  35%, transparent 65%),
+    linear-gradient(to right, rgba(0,0,0,0.7)  0%,   rgba(0,0,0,0.15) 40%, transparent 70%),
+    linear-gradient(to bottom, rgba(0,0,0,0.6) 0%,   transparent 20%);
+}
+
+/* Loading overlay */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Change from center */
+  padding-top: 25vh; /* Push down significantly */
+  background: #000;
+  gap: 30px;
+}
+
+.loaderBar {
+  width: 240px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loaderLogoWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px; /* Increased gap for better breathability */
+  margin-bottom: 60px;
+}
+
+.loaderLogo {
+  transform: scale(1.1);
+}
+
+.loaderLogoText {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  color: var(--color-gold);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  /* Added display: block to help layoutId morphing */
+  display: block;
+}
+
+.loaderFill {
+  height: 100%;
+  background: linear-gradient(90deg, #c8a96e, #e8c98a);
+  border-radius: 2px;
+  transition: width 0.15s linear;
+}
+
+.loaderText {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Service index dots – bottom center */
+.pill {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+}
+
+.pillDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.4s ease;
+  display: block;
+}
+
+.pillDotActive {
+  width: 24px;
+  border-radius: 3px;
+  background: #c8a96e;
+}
+
+/* Service label – bottom left */
+.serviceLabel {
+  position: absolute;
+  bottom: 40px;
+  left: 48px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.serviceLabelText {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--color-gold);
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+
+.serviceLabelSub {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(200, 169, 110, 0.6);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  /* High-visibility gold ring with dark fill */
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid rgba(200, 169, 110, 0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.3s ease;
+  color: var(--color-gold);
+  box-shadow: 0 0 20px rgba(200, 169, 110, 0.3), 0 4px 16px rgba(0,0,0,0.6);
+}
+
+.arrow:hover {
+  background: rgba(200, 169, 110, 0.85);
+  border-color: var(--color-gold-light);
+  color: #0a0a0a;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 32px rgba(200, 169, 110, 0.6), 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.arrowDisabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.arrowLeft { left: 40px; }
+.arrowRight { right: 40px; }
+
+@media (max-width: 768px) {
+  .serviceLabel { left: 24px; }
+  .arrow        { width: 40px; height: 40px; }
+  .arrowLeft    { left: 16px; }
+  .arrowRight   { right: 16px; }
+}
